@@ -14,47 +14,56 @@ export function waLink(message) {
 export const caseStudies = {
   dueblink: {
     name: 'DueBlink',
-    tagline: 'A payment reminder SaaS that chases late invoices for freelancers and small businesses.',
+    tagline: 'A payment follow-up SaaS for Indian agencies, studios and consultants, where clients can reply in one tap.',
     url: 'https://dueblink.com',
     domain: 'dueblink.com',
     role: 'Solo founder: design, code, payments, launch',
-    stack: ['Next.js', 'Firebase', 'Vercel', 'OpenAI', 'Razorpay', 'Dodo Payments', 'Google Analytics'],
+    stack: ['Next.js', 'Firebase', 'Vercel', 'OpenAI', 'Resend', 'Gmail API', 'Upstash Redis', 'Razorpay', 'Dodo Payments', 'Vercel Analytics'],
     images: [
       { label: 'Landing page', src: '/dueblink-landing.png', path: '' },
       { label: 'Dashboard', src: '/dueblink-dashboard.png', path: '/dashboard' },
     ],
     problem:
-      "Freelancers and small businesses lose real money because nobody follows up on late invoices. Chasing clients feels awkward, so reminders get sent late or never. I wanted a tool that does the chasing politely and on time, so the owner doesn't have to.",
+      "Agencies finish the work, send the bill, and clients go quiet. Chasing by WhatsApp and email is awkward, easy to forget, and usually gets no reply. Invoicing tools only chase bills made inside them, and ChatGPT doesn't remember or follow up. I wanted a tool that follows up on time and makes it easy for the client to answer.",
     built: [
-      'A daily "who to chase" list on the dashboard, so you see exactly who owes you today',
-      'Automatic email reminders on day 0, 3 and 7 that never skip a step',
-      'An AI reminder writer that drafts polite, firm messages in seconds',
-      'Reminders in 4 languages, including Hinglish',
-      'Multiple currencies for clients in India and abroad',
-      'An AI assistant and chatbot inside the app',
-      'An installable phone app (PWA)',
-      'Pro plan with Razorpay for India and Dodo Payments for international customers',
+      'A Today list on the dashboard that shows exactly who to chase, and how',
+      'A Pay or Reply page: clients can pay, promise a date, say they have paid or report a problem in one tap, with no login',
+      'Reminders that pause when a client promises a date, and restart firmer if the date is missed',
+      'Automatic reminders on day 0, 3 and 7, in 4 languages including Hinglish',
+      'Blink, an AI writer that drafts each follow-up for the right stage',
+      'Ask Blink on the dashboard: priorities, overdue clients and a money summary',
+      'A stalled stage that suggests the next step: a call, a split payment or a formal MSME notice',
+      'Send from your own Gmail on Pro, falling back to DueBlink email if Gmail fails',
+      'Multiple currencies, an installable phone app, and Pro with Razorpay and Dodo Payments',
     ],
     hard: [
       {
         title: 'Two payment systems, both verified on the server',
-        text: 'Razorpay for Indian customers and Dodo Payments for international ones. Every payment is confirmed on the server through webhooks, so nobody can unlock Pro by faking a request in the browser.',
+        text: 'Razorpay for Indian customers, checked by signature with replayed orders blocked, and Dodo Payments for international ones, confirmed by webhook. Nobody can unlock Pro by faking a request in the browser.',
+      },
+      {
+        title: 'A public reply page that stays safe without a login',
+        text: "Each reminder has a private link with a random code, rate limits and no search indexing. The client's answer directly pauses, restarts or stops the reminders.",
+      },
+      {
+        title: 'Sending from the user\'s own Gmail',
+        text: 'Google sign-in written by hand without heavy libraries, with send-only permission and tokens encrypted (AES-256-GCM) in a server-only store.',
+      },
+      {
+        title: 'Paid features that users cannot unlock themselves',
+        text: 'Database rules stop anyone from making themselves Pro or resetting their own AI usage.',
       },
       {
         title: 'AI features with cost limits',
-        text: "The AI writer and chatbot have usage limits per user, so a single heavy user can't run up a surprise OpenAI bill.",
+        text: "The AI writer has usage limits per user, so a single heavy user can't run up a surprise OpenAI bill.",
       },
       {
         title: 'Reminders that never skip a stage',
-        text: 'Scheduled emails have to fire on the right day, in order, even if something fails along the way. I built the scheduling so every invoice moves through each stage exactly once.',
+        text: 'Scheduled emails fire on the right day, in order, even if something fails along the way. Hindi, Marathi and ₹ show correctly, even in the subject line.',
       },
       {
         title: 'A false phishing flag on my own domain',
         text: 'Browsers started blocking the site with a phishing warning. I tracked down the cause, fixed it and got the domain cleared, which is exactly the kind of launch problem founders get stuck on.',
-      },
-      {
-        title: 'Google sign-in on my own domain',
-        text: "Login shows dueblink.com instead of a random Firebase address, so users trust what they're signing in to.",
       },
     ],
     outcome:

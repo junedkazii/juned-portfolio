@@ -33,8 +33,8 @@ export const links = {
 
 // The dark "Right now" card under your photo. Update it whenever things change.
 export const status = {
-  shipping: 'Multi-language reminders for DueBlink',
-  slots: '2 projects for November',
+  shipping: 'Send-from-Gmail for DueBlink',
+  slots: '2 projects for December',
   replies: 'within 24 hours',
 };
 
@@ -51,11 +51,11 @@ export const projects = [
   {
     number: '01',
     name: 'DueBlink',
-    line: 'A payment reminder SaaS for freelancers and small businesses.',
+    line: 'Payment follow-ups for Indian agencies, with one-tap client replies.',
     points: [
+      'One-tap client replies that pause and restart reminders',
       'Payments with Razorpay and Dodo, verified on the server',
-      'AI features with cost limits, so the bill stays under control',
-      'Scheduled emails that never skip a step',
+      'AI follow-ups with cost limits, so the bill stays under control',
     ],
     url: 'https://dueblink.com',
     domain: 'dueblink.com',
@@ -181,6 +181,7 @@ export const processSteps = [
 
 // Newest first. Add a new line at the TOP every time you ship something.
 export const shipLog = [
+  { date: 'Dec 2026', title: 'One-tap client replies', text: 'DueBlink clients can pay, promise a date or reply in one tap.' },
   { date: 'Nov 2026', title: 'Launched SiratHub, a free Islamic site', text: 'Prayer times, Qibla and duas in 4 languages.' },
   { date: 'Nov 2026', title: 'Fixed a false phishing flag on my domain', text: 'Browsers were blocking the site. Got it cleared.' },
   { date: 'Oct 2026', title: 'Started taking client projects', text: 'Same skills, now for other founders.' },
