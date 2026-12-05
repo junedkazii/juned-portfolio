@@ -104,6 +104,7 @@ export const sideProjects = [
       { label: 'Home page', src: '/sirathub-landing.png', path: '' },
       { label: 'Duas', src: '/sirathub-duas.png', path: '/duas' },
       { label: 'Urdu version', src: '/sirathub-urdu.png', path: '/ur/' },
+      { label: 'Mobile', src: '/sirathub-mobile.png', path: '', mobile: true },
     ],
   },
 ];

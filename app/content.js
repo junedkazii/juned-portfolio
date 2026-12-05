@@ -127,6 +127,7 @@ export const caseStudies = {
       { label: 'Home page', src: '/sirathub-landing.png', path: '' },
       { label: 'Duas', src: '/sirathub-duas.png', path: '/duas' },
       { label: 'Urdu version', src: '/sirathub-urdu.png', path: '/ur/' },
+      { label: 'Mobile', src: '/sirathub-mobile.png', path: '', mobile: true },
     ],
     problem:
       "Most Islamic websites are slow, full of ads, or don't say where their information comes from. Many Muslims in India also read Urdu or Hindi more easily than English. I wanted one calm, free place for daily practice where every answer is linked to its source.",
