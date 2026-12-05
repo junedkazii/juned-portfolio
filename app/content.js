@@ -14,29 +14,36 @@ export function waLink(message) {
 export const caseStudies = {
   dueblink: {
     name: 'DueBlink',
-    tagline: 'A payment follow-up SaaS for Indian agencies, studios and consultants, where clients can reply in one tap.',
+    tagline: 'A payment follow-up SaaS that helps agencies, studios and consultants get paid on time, with one-tap client replies.',
     url: 'https://dueblink.com',
     domain: 'dueblink.com',
-    role: 'Solo founder: design, code, payments, launch',
-    stack: ['Next.js', 'Firebase', 'Vercel', 'OpenAI', 'Resend', 'Gmail API', 'Upstash Redis', 'Razorpay', 'Dodo Payments', 'Vercel Analytics'],
+    role: 'Solo founder, designer and developer',
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vercel', 'OpenAI', 'Gmail API', 'Razorpay', 'Dodo Payments', 'Resend', 'Upstash'],
     images: [
       { label: 'Landing page', src: '/dueblink-landing.png', path: '' },
       { label: 'Dashboard', src: '/dueblink-dashboard.png', path: '/dashboard' },
+      { label: 'Mobile app', src: '/dueblink-mobile.png', path: '/dashboard', mobile: true },
     ],
     problem:
-      "Agencies finish the work, send the bill, and clients go quiet. Chasing by WhatsApp and email is awkward, easy to forget, and usually gets no reply. Invoicing tools only chase bills made inside them, and ChatGPT doesn't remember or follow up. I wanted a tool that follows up on time and makes it easy for the client to answer.",
+      "Small agencies don't lose money because clients refuse to pay. They lose it because nobody follows up. Invoicing tools only chase their own bills, and ChatGPT forgets. I wanted a tool that tracks every pending payment, follows up on time, and makes it easy for the client to answer.",
     built: [
-      'A Today list on the dashboard that shows exactly who to chase, and how',
-      'A Pay or Reply page: clients can pay, promise a date, say they have paid or report a problem in one tap, with no login',
-      'Reminders that pause when a client promises a date, and restart firmer if the date is missed',
-      'Automatic reminders on day 0, 3 and 7, in 4 languages including Hinglish',
-      'Blink, an AI writer that drafts each follow-up for the right stage',
-      'Ask Blink on the dashboard: priorities, overdue clients and a money summary',
-      'A stalled stage that suggests the next step: a call, a split payment or a formal MSME notice',
-      'Send from your own Gmail on Pro, falling back to DueBlink email if Gmail fails',
-      'Multiple currencies, an installable phone app, and Pro with Razorpay and Dodo Payments',
+      'Send from your own Gmail: Pro users connect Gmail once and reminders go from their own address, with send-only access, verified by Google',
+      'A smart schedule: a friendly heads-up 3 days before the due date, then reminders on day 0, 7 and 14, firmer each time and never sent twice',
+      'A Pay or Reply page: clients pay, promise a date, say they have paid or report a problem in one tap, with no login',
+      'Reminders that pause when a client promises a date, and start again if the date is missed',
+      'Blink, an AI writer for each client\'s stage in English, Hinglish, Hindi and Marathi, with one-tap edits, plus an AI chat that answers visitor questions',
+      'Professional emails with a summary box and a Pay Now button; Pro users can hide DueBlink branding',
+      'A Today list and a Stalled stage that show who to chase and what to do when a client goes silent',
+      'Ask Blink on the dashboard: today\'s priorities, overdue clients, a money summary and a ready follow-up for your top client',
+      'Payments in India and worldwide: Razorpay and Dodo Payments, in 8 currencies',
+      'A mobile-first app you can install, with an app-style bottom bar',
+      'Free tools, guides and structured data for search and AI-search visibility',
     ],
     hard: [
+      {
+        title: 'Gmail sending that passed Google\'s verification',
+        text: 'Google sign-in written by hand with send-only access, tokens encrypted (AES-256-GCM) in a server-only store, and Google\'s app verification passed.',
+      },
       {
         title: 'Two payment systems, both verified on the server',
         text: 'Razorpay for Indian customers, checked by signature with replayed orders blocked, and Dodo Payments for international ones, confirmed by webhook. Nobody can unlock Pro by faking a request in the browser.',
@@ -44,10 +51,6 @@ export const caseStudies = {
       {
         title: 'A public reply page that stays safe without a login',
         text: "Each reminder has a private link with a random code, rate limits and no search indexing. The client's answer directly pauses, restarts or stops the reminders.",
-      },
-      {
-        title: 'Sending from the user\'s own Gmail',
-        text: 'Google sign-in written by hand without heavy libraries, with send-only permission and tokens encrypted (AES-256-GCM) in a server-only store.',
       },
       {
         title: 'Paid features that users cannot unlock themselves',
@@ -58,8 +61,8 @@ export const caseStudies = {
         text: "The AI writer has usage limits per user, so a single heavy user can't run up a surprise OpenAI bill.",
       },
       {
-        title: 'Reminders that never skip a stage',
-        text: 'Scheduled emails fire on the right day, in order, even if something fails along the way. Hindi, Marathi and ₹ show correctly, even in the subject line.',
+        title: 'Reminders that never skip or repeat',
+        text: 'Scheduled emails fire on the right day, in order, and never twice. Hindi, Marathi and ₹ show correctly, even in the subject line.',
       },
       {
         title: 'A false phishing flag on my own domain',
@@ -67,7 +70,7 @@ export const caseStudies = {
       },
     ],
     outcome:
-      'Live at dueblink.com and taking payments, built and run by me end to end. Everything I offer clients, from payments and AI to emails and launch fixes, I first did here for myself.',
+      'Live at dueblink.com and taking payments. I built everything solo: product, UX and UI design, full-stack development, AI prompt design, Google verification, payments, SEO and launch.',
   },
   offboardpro: {
     name: 'OffboardPro',

@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 // Shows a project's screenshots inside a browser frame,
 // with small tabs to switch between them (for example Dashboard / Landing page).
+// An image marked mobile: true shows inside a phone frame instead.
 export default function ProjectShots({ name, domain, images = [] }) {
   const [active, setActive] = useState(0);
   const current = images[active];
@@ -27,6 +28,21 @@ export default function ProjectShots({ name, domain, images = [] }) {
           ))}
         </div>
       )}
+      {current?.mobile ? (
+        <div className="phone-stage">
+          <div className="phone">
+            <Image
+              key={current.src}
+              src={current.src}
+              alt={`${name} ${current.label.toLowerCase()} screenshot`}
+              width={720}
+              height={1533}
+              className="phone-screen"
+              sizes="260px"
+            />
+          </div>
+        </div>
+      ) : (
       <div className="browser">
         <div className="browser-bar" aria-hidden="true">
           <i />
@@ -51,6 +67,7 @@ export default function ProjectShots({ name, domain, images = [] }) {
           <div className="screen placeholder">{name} screenshot goes here</div>
         )}
       </div>
+      )}
     </div>
   );
 }
