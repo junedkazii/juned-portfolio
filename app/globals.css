@@ -3556,19 +3556,19 @@ a.chip-static:hover {
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  aspect-ratio: 9 / 19.2;
-  padding: 7px;
-  border-radius: 30px;
+  aspect-ratio: 37 / 75;
+  /* corners scale with the phone, so it never turns into a pill */
+  border-radius: 13% / 6.1%;
   background: linear-gradient(150deg, #2a2c33, #0c0d10);
   box-shadow: 0 24px 50px -24px rgba(20, 18, 24, 0.55);
 }
 
-.phone-screen {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 23px;
-  object-fit: cover;
-  object-position: top;
-  background: #fff;
+.phone-screen { position: absolute; top: 1.06%; left: 2.2%; width: 95.6%; height: 97.88%; border-radius: 10.5% / 4.85%; object-fit: fill; background: #fff; }
+
+/* On phones, give the phone frame room so it stays readable */
+@media (max-width: 700px) {
+  .phone-stage {
+    aspect-ratio: auto;
+    height: 480px;
+  }
 }
