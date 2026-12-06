@@ -17,7 +17,7 @@ export const caseStudies = {
     tagline: 'A payment follow-up SaaS that helps agencies, studios and consultants get paid on time, with one-tap client replies.',
     url: 'https://dueblink.com',
     domain: 'dueblink.com',
-    role: 'Solo founder, designer and developer',
+    role: 'Solo builder, designer and developer',
     stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vercel', 'OpenAI', 'Gmail API', 'Razorpay', 'Dodo Payments', 'Resend', 'Upstash'],
     images: [
       { label: 'Landing page', src: '/dueblink-landing.png', path: '' },
@@ -77,7 +77,7 @@ export const caseStudies = {
     tagline: 'Client offboarding for freelancers and agencies: never forget to remove access again.',
     url: 'https://offboardpro.com',
     domain: 'offboardpro.com',
-    role: 'Solo founder: design, code, launch',
+    role: 'Solo: design, code, launch',
     stack: ['Next.js', 'TypeScript', 'Firebase Auth', 'Firestore', 'Tailwind CSS', 'jsPDF', 'Vercel'],
     images: [
       { label: 'Landing page', src: '/offboardpro-landing.png', path: '' },
@@ -122,6 +122,7 @@ export const caseStudies = {
     url: 'https://sirathub.com',
     domain: 'sirathub.com',
     role: 'Side project: idea, design, code, content and launch',
+    free: true,
     stack: ['Python (own site generator)', 'HTML, CSS, JavaScript', 'WebGL', 'Service worker (PWA)', 'Cloudflare Pages', 'GitHub'],
     images: [
       { label: 'Home page', src: '/sirathub-landing.png', path: '' },
@@ -130,7 +131,7 @@ export const caseStudies = {
       { label: 'Mobile', src: '/sirathub-mobile.png', path: '', mobile: true },
     ],
     problem:
-      "Most Islamic websites are slow, full of ads, or don't say where their information comes from. Many Muslims in India also read Urdu or Hindi more easily than English. I wanted one calm, free place for daily practice where every answer is linked to its source.",
+      'I wanted one calm, free place for daily practice, in the languages many Muslims in India read (English, Urdu, Hindi and Arabic), where every answer is linked to its source.',
     built: [
       'Prayer times for any city, with a live countdown to the next prayer',
       'A Qibla compass and Qibla direction tool',

@@ -131,6 +131,26 @@ export default async function CaseStudyPage({ params }) {
         </div>
       </section>
 
+      {cs.free ? (
+        <section className="section free-end">
+          <div className="wrap free-end-inner">
+            <h2 className="h2 words reveal">
+              <SplitWords parts={[{ t: 'Free, ' }, { t: 'for everyone', em: true }]} />
+            </h2>
+            <p className="free-end-text reveal">
+              SiratHub has no ads, no sign-up and no paywall. If it benefits you, share it with someone.
+            </p>
+            <div className="free-end-actions reveal">
+              <a href={cs.url} {...ext} className="btn btn-dark">
+                Open {cs.domain} ↗
+              </a>
+              <Link href={`/work/${nextSlug}`} className="btn btn-ghost-light">
+                Next: {next.name} →
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="contact">
         <div className="contact-card reveal" data-spotlight>
           <p className="mono">Your product next?</p>
@@ -151,6 +171,7 @@ export default async function CaseStudyPage({ params }) {
           </div>
         </div>
       </section>
+      )}
     </main>
   );
 }

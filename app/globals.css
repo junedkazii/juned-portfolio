@@ -3572,3 +3572,10 @@ a.chip-static:hover {
     height: 480px;
   }
 }
+
+/* SiratHub ending: calm, no sales box */
+.free-end-inner { text-align: center; max-width: 640px; }
+.free-end-text { color: var(--muted, #6f6c66); font-size: 18px; line-height: 1.6; margin: 16px auto 28px; }
+.free-end-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-ghost-light { color: var(--ink); border: 1px solid var(--line); background: transparent; }
+.btn-ghost-light:hover { background: var(--soft); }

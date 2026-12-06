@@ -170,7 +170,7 @@ export default function Home() {
 
             <div className="side-head reveal">
               <p className="mono side-k">Side project</p>
-              <p>Built for the Ummah, free for everyone. Also live.</p>
+              <p>Free for everyone, no ads. Also live.</p>
             </div>
             {sideProjects.map((p) => (
               <article key={p.name} className="project side-project reveal" data-spotlight data-tilt>
@@ -204,7 +204,7 @@ export default function Home() {
         <section className="section">
           <div className="wrap">
             <h2 className="h2 why-title reveal words">
-              <SplitWords parts={[{ t: 'You get a founder, ' }, { t: 'not just a coder', em: true }]} />
+              <SplitWords parts={[{ t: 'You get a builder, ' }, { t: 'not just a coder', em: true }]} />
             </h2>
             <div className="reasons">
               {reasons.map((r, i) => (
